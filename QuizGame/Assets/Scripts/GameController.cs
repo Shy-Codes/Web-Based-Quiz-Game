@@ -15,7 +15,7 @@ public class GameController : MonoBehaviour
     public GameObject roundEndDisplay;
     public TextMeshProUGUI highScoreDisplay;
 
-    private DataController dataController; // still used for high scores
+    private DataController dataController;
     private RoundData currentRoundData;
     private QuestionData[] questionPool;
 
@@ -29,7 +29,7 @@ public class GameController : MonoBehaviour
     {
         dataController = FindObjectOfType<DataController>();
 
-        // 🔹 Load quiz data from Supabase (via PlayerPrefs)
+        
         string quizJson = PlayerPrefs.GetString("SelectedQuizData", "");
         if (string.IsNullOrEmpty(quizJson))
         {
@@ -40,7 +40,6 @@ public class GameController : MonoBehaviour
 
         QuizData quiz = JsonUtility.FromJson<QuizData>(quizJson);
 
-        // Map QuizData → RoundData (your existing structure)
         currentRoundData = new RoundData
         {
             timeLimitInSeconds = quiz.timeLimitInSeconds,
